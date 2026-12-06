@@ -21,7 +21,7 @@ export class ContentError extends Error {
   }
 }
 
-const PROJECT_TYPES = ["web", "mobile", "other"];
+const PROJECT_TYPES = ["web", "mobile", "game", "other"];
 const PROJECT_STATUSES = [
   "live",
   "in-production",

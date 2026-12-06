@@ -9,8 +9,9 @@ import twoLnLearningInstitute from "./2ln-learning-institute.json";
 import secret from "./secret.json";
 import faisMonCv from "./fais-mon-cv.json";
 import eurekaMotion from "./eureka-motion.json";
-import gBuyWeb from "./g-buy-web.json";
+import yangolo from "./yangolo.json";
 // Not featured, ranked.
+import gBuyWeb from "./g-buy-web.json";
 import kweekk from "./kweekk.json";
 import isyjob from "./isyjob.json";
 import twoLnAi from "./2ln-ai.json";
@@ -32,6 +33,7 @@ const sources: Record<string, unknown> = {
   secret,
   "fais-mon-cv": faisMonCv,
   "eureka-motion": eurekaMotion,
+  yangolo,
   "g-buy-web": gBuyWeb,
   kweekk,
   isyjob,

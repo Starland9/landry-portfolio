@@ -52,11 +52,13 @@
   "types": {
     "web": "Web",
     "mobile": "Mobile",
+    "game": "Jeu",
     "other": "Autre"
   },
   "typesLong": {
     "web": "Application web",
     "mobile": "Application mobile",
+    "game": "Jeu vidéo",
     "other": "Bot et outillage"
   },
   "status": {

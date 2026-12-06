@@ -38,7 +38,7 @@
       "description": "Nom propre, non traduit"
     },
     "type": {
-      "enum": ["web", "mobile", "other"]
+      "enum": ["web", "mobile", "game", "other"]
     },
     "year": {
       "type": "integer",

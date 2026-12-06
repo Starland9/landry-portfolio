@@ -3,7 +3,7 @@
 export type Locale = "fr" | "en";
 export type Localized<T> = { fr: T; en: T };
 
-export const projectTypes = ["web", "mobile", "other"] as const;
+export const projectTypes = ["web", "mobile", "game", "other"] as const;
 export type ProjectType = (typeof projectTypes)[number];
 
 export const projectStatuses = [
