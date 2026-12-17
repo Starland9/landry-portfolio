@@ -11,6 +11,8 @@ import faisMonCv from "./fais-mon-cv.json";
 import eurekaMotion from "./eureka-motion.json";
 import yangolo from "./yangolo.json";
 // Not featured, ranked.
+import notrevie from "./notrevie.json";
+import todjom from "./todjom.json";
 import gBuyWeb from "./g-buy-web.json";
 import kweekk from "./kweekk.json";
 import isyjob from "./isyjob.json";
@@ -34,6 +36,8 @@ const sources: Record<string, unknown> = {
   "fais-mon-cv": faisMonCv,
   "eureka-motion": eurekaMotion,
   yangolo,
+  notrevie,
+  todjom,
   "g-buy-web": gBuyWeb,
   kweekk,
   isyjob,

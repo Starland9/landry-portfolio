@@ -1,0 +1,161 @@
+{
+  "$schema": "../schema/project.schema.json",
+  "slug": "notrevie",
+  "title": "NotreVie",
+  "type": "mobile",
+  "year": 2026,
+  "featured": false,
+  "status": "in-production",
+  "duration": {
+    "fr": "Depuis février 2026, en cours",
+    "en": "Since February 2026, ongoing"
+  },
+  "team": {
+    "fr": "Porteur du projet, de bout en bout",
+    "en": "Project owner, end to end"
+  },
+  "headline": {
+    "fr": "Application mobile bilingue d’une église au Cameroun : prière, sermons, événements et visio audio, pensée pour la 3G, auto-hébergée.",
+    "en": "A bilingual mobile app for a church in Cameroon: prayer, sermons, events and audio calls, built for 3G and fully self-hosted."
+  },
+  "description": {
+    "fr": "L’église utilisait une ancienne application jamais sortie : environ 56 000 lignes sans aucun test, des textes en dur, pas de mode hors ligne. NotreVie la remplace par une application mobile bilingue (français, anglais) qui réunit la vie de l’église : prière, sermons, événements, annonces et administration. Elle est pensée pour des membres aux téléphones modestes (2 Go de mémoire), aux forfaits de données chers et à la 3G irrégulière d’Afrique francophone. Les données qu’elle manipule sont sensibles (la foi, les intentions de prière, un journal intime), et tout est auto-hébergé. Le socle (comptes, accueil, annonces, administration) est en production avec de vrais membres ; la prière, les sermons et les événements sont en fin de revue, avec une mise en production imminente ; cinq autres modules sont spécifiés et maquettés.",
+    "en": "The church was using an old app that never shipped: about 56,000 lines with no tests at all, hard-coded texts and no offline mode. NotreVie replaces it with a bilingual mobile app (French, English) that brings church life together: prayer, sermons, events, announcements and administration. It is built for members with modest phones (2 GB of memory), expensive data plans and patchy 3G across francophone Africa. The data it handles is sensitive (faith, prayer requests, a personal journal), and everything is self-hosted. The foundation (accounts, home, announcements, administration) is in production with real members; prayer, sermons and events are in their final review, with a release imminent; five more modules are specified and mocked up."
+  },
+  "summary": {
+    "fr": "Application Flutter et API Django, auto-hébergées sur un VPS, pour les téléphones d’entrée de gamme et la 3G : envoi de sermons reprenable, carte du Cameroun servie depuis le serveur, présence par QR code signé, visio audio sobre en données, le tout couvert par plus de 8 700 tests.",
+    "en": "A Flutter app and a Django API, self-hosted on a VPS, for entry-level phones and 3G: resumable sermon uploads, a map of Cameroon served from our own server, signed QR-code attendance, data-light audio calls, all covered by over 8,700 tests."
+  },
+  "problem": {
+    "fr": "L’ancienne application était impossible à faire évoluer sans craindre de tout casser : aucun test, des textes en dur, pas de mode hors ligne. Les membres ont des téléphones à 2 Go de mémoire, des forfaits chers et une couverture 3G irrégulière, donc une appli lourde ou bavarde ne serait tout simplement pas utilisée. Enfin, les données sont sensibles : la foi, les intentions de prière, un journal intime. Elles doivent respecter la loi camerounaise n° 2024/017 sur les données personnelles, avec le RGPD comme plancher.",
+    "en": "The old app could not evolve without the fear of breaking everything: no tests, hard-coded texts, no offline mode. Members have phones with 2 GB of memory, expensive data plans and patchy 3G coverage, so a heavy or chatty app simply would not be used. And the data is sensitive: faith, prayer requests, a personal journal. It has to comply with Cameroonian law no. 2024/017 on personal data, with the GDPR as a floor."
+  },
+  "solution": {
+    "fr": "Une refonte complète, design compris, sur une base testée : une appli Flutter légère (APK sous 30 Mo, chaque écran avec ses états chargement, vide, erreur et hors ligne) et une API Django, auto-hébergées avec Dokploy, PostgreSQL, Garage pour le stockage S3 et LiveKit pour la visio. Les données spirituelles sont cloisonnées : le journal n’est lisible que par son auteur, ni pasteur ni administrateur, et chaque intention de prière a sa visibilité (publique, groupe, pasteur ou privée). Un banc de tests parcourt toute la matrice d’accès, chaque route et chaque rôle, avec deux comptes et deux églises en base. Toute l’administration se fait dans l’appli mobile, selon le rôle : membre, modérateur, pasteur, administrateur.",
+    "en": "A complete rebuild, design included, on a tested foundation: a light Flutter app (APK under 30 MB, every screen with its loading, empty, error and offline states) and a Django API, self-hosted with Dokploy, PostgreSQL, Garage for S3 storage and LiveKit for calls. Spiritual data is compartmentalised: the journal is readable only by its author, neither pastor nor administrator, and every prayer request has its own visibility (public, group, pastor or private). A test bench walks the whole access matrix, every route and every role, with two accounts and two churches in the database. All administration happens in the mobile app, by role: member, moderator, pastor, administrator."
+  },
+  "role": {
+    "fr": [
+      "Porteur du projet de bout en bout, depuis février 2026 : produit, architecture, design validé écran par écran, méthode de développement, infrastructure et mise en production",
+      "Application Flutter : flutter_bloc, auto_route, dio, freezed et injectable ; lecteur audio en arrière-plan, scan de QR code, visio ; copies datées et file d’envoi pour le hors ligne",
+      "API Django REST documentée en OpenAPI, avec Channels, Celery et PostgreSQL ; stockage S3 auto-hébergé (Garage), envoi multipart présigné, conversion audio avec un ffmpeg compilé sur mesure",
+      "Infrastructure auto-hébergée : VPS avec Dokploy et Traefik, HTTPS Let’s Encrypt, GlitchTip pour les plantages, sauvegardes de 14 jours, surveillance du disque ; mise en production en une commande (`make publish`)",
+      "Design : maquettes HTML validées écran par écran, identité « Encre et or » aux couleurs du logo, typographies Outfit et Lora, illustrations peintes, thèmes clair et sombre",
+      "Méthode Spec Kit : une constitution en sept principes non négociables, puis, par module, spécification, clarifications, plan argumenté, modèle de données, contrats d’API et tâches analysées avant tout code",
+      "Développement assisté par des agents IA, encadré : tests d’abord, vérification de chaque lot, revue indépendante de la branche en fin de module ; les choix de produit, d’architecture, de design et de mise en production restent les miens"
+    ],
+    "en": [
+      "Project owner end to end, since February 2026: product, architecture, design validated screen by screen, development method, infrastructure and release",
+      "Flutter app: flutter_bloc, auto_route, dio, freezed and injectable; background audio player, QR-code scanning, calls; dated copies and a send queue for offline use",
+      "Django REST API documented in OpenAPI, with Channels, Celery and PostgreSQL; self-hosted S3 storage (Garage), presigned multipart uploads, audio conversion with a custom-built ffmpeg",
+      "Self-hosted infrastructure: a VPS with Dokploy and Traefik, Let’s Encrypt HTTPS, GlitchTip for crashes, 14-day backups, disk monitoring; one-command release (`make publish`)",
+      "Design: HTML mockups validated screen by screen, an “Ink and gold” identity drawn from the logo colours, Outfit and Lora typefaces, painted illustrations, light and dark themes",
+      "Spec Kit method: a constitution with seven non-negotiable principles, then, per module, a spec, clarifications, a reasoned plan, a data model, API contracts and tasks analysed before any code",
+      "AI-assisted development, kept on a leash: tests first, every batch verified, an independent review of the whole branch at the end of each module; the product, architecture, design and release choices stay mine"
+    ]
+  },
+  "impact": {
+    "fr": [
+      "Socle en production avec de vrais membres ; prière, sermons et événements en fin de revue ; cinq autres modules spécifiés et maquettés",
+      "Plus de 5 200 tests côté serveur et plus de 3 500 côté appli, dont des captures de référence (« goldens ») de chaque écran en clair et en sombre, en français et en anglais, texte agrandi à 200 % compris",
+      "APK arm64 d’environ 28 Mo (budget de 30 Mo) ; démarrage à froid médian de 1,6 à 1,8 s et accueil sous 300 Ko de données, mesurés sur un émulateur d’entrée de gamme (2 Go, 3G simulée)",
+      "Visio audio d’environ 0,5 Mo par minute et par voix, avec une entrée dans la salle en 1,4 s",
+      "Carte du Cameroun auto-hébergée : 0,1 à 0,4 Mo pour la première vue d’un lieu, 0 octet ensuite grâce au cache, et seulement +0,44 Mo dans l’APK",
+      "Inscriptions concurrentes exactes : 50 inscriptions simultanées pour 10 places donnent 10 inscrits et une liste d’attente numérotée de 1 à 40, sans trou",
+      "ffmpeg compilé avec les seuls codecs audio : environ 15 Mo, contre +627 Mo pour le paquet standard sur l’image du serveur",
+      "Seulement deux services externes (notifications push, vidéo YouTube), isolés derrière une interface ; tout le reste est auto-hébergé"
+    ],
+    "en": [
+      "Foundation in production with real members; prayer, sermons and events in final review; five more modules specified and mocked up",
+      "Over 5,200 server tests and over 3,500 app tests, including reference screenshots (“goldens”) of every screen in light and dark, in French and English, with text enlarged to 200%",
+      "An arm64 APK of about 28 MB (30 MB budget); median cold start of 1.6 to 1.8 s and a home screen under 300 KB of data, measured on an entry-level emulator (2 GB, simulated 3G)",
+      "Audio calls at about 0.5 MB per minute per voice, joining the room in 1.4 s",
+      "Self-hosted map of Cameroon: 0.1 to 0.4 MB for the first view of a place, 0 bytes afterwards thanks to the cache, and only +0.44 MB in the APK",
+      "Exact concurrent sign-ups: 50 simultaneous sign-ups for 10 seats give 10 attendees and a waiting list numbered 1 to 40, with no gaps",
+      "ffmpeg built with only the audio codecs: about 15 MB, against +627 MB for the standard package on the server image",
+      "Only two external services (push notifications, YouTube video), isolated behind an interface; everything else is self-hosted"
+    ]
+  },
+  "features": {
+    "fr": [
+      "Comptes par e-mail et mot de passe, code de vérification envoyé par e-mail (pas de SMS), consentement explicite aux données sensibles, suppression réelle du compte, fichiers compris",
+      "Accueil agrégé en une seule requête (verset du jour, annonces, prochains contenus) avec ETag, annonces aux images compressées à l’envoi, notifications push sans aucun contenu sur l’écran verrouillé",
+      "Prière : intentions à quatre visibilités et anonymat, « Je prie » avec rappels sur 7 jours, exaucement et témoignage, journal personnel derrière le verrou du téléphone, groupes et chaîne de prière par créneaux",
+      "Visio de groupe audio d’abord : micro coupé et caméra éteinte à l’entrée, avertissement de consommation avant d’allumer la caméra",
+      "Sermons : lecteur en arrière-plan, vitesse de 0,75× à 2×, minuterie, qualité économique sur données mobiles, téléchargements en Wi-Fi seulement par défaut, notes horodatées privées",
+      "Publication de sermons depuis l’appli : envoi par parties reprenable après une coupure réseau, jusqu’à 300 Mo, conversion côté serveur, publication programmée",
+      "Événements : inscription avec liste d’attente, récurrence à l’heure de Douala, postes de bénévoles, présence par QR code signé avec file hors ligne, carte intégrée et auto-hébergée (PMTiles)",
+      "Hors ligne d’abord et accessible (TalkBack, texte à 200 %, cibles de 48 dp, contrastes AA, animations réductibles), français et anglais complets, site public bilingue avec téléchargement de l’APK"
+    ],
+    "en": [
+      "Accounts with e-mail and password, a verification code sent by e-mail (no SMS), explicit consent for sensitive data, real account deletion, files included",
+      "A home screen aggregated in a single request (verse of the day, announcements, upcoming content) with an ETag, announcements with images compressed on upload, push notifications with no content on the lock screen",
+      "Prayer: requests with four visibility levels and anonymity, “I pray” with reminders over 7 days, answered prayers and testimonies, a personal journal behind the phone lock, groups and a prayer chain by time slot",
+      "Audio-first group calls: microphone muted and camera off on entry, a data-use warning before turning the camera on",
+      "Sermons: background player, speed from 0.75× to 2×, sleep timer, economy quality on mobile data, Wi-Fi-only downloads by default, private timestamped notes",
+      "Sermon publishing from the app: uploads in parts that resume after a network drop, up to 300 MB, server-side conversion, scheduled publication",
+      "Events: sign-up with a waiting list, recurrence in Douala time, volunteer roles, attendance by signed QR code with an offline queue, a built-in self-hosted map (PMTiles)",
+      "Offline first and accessible (TalkBack, text at 200%, 48 dp targets, AA contrast, reducible animations), full French and English, a bilingual public site with the APK download"
+    ]
+  },
+  "technologies": [
+    "Flutter",
+    "Dart",
+    "Django",
+    "Django REST Framework",
+    "Celery",
+    "PostgreSQL",
+    "Redis",
+    "LiveKit",
+    "Firebase",
+    "PMTiles",
+    "Docker",
+    "Dokploy"
+  ],
+  "image": {
+    "src": "/images/projects/notrevie.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": {
+      "fr": "Trois écrans de l’appli NotreVie : la présentation « Votre église, chaque jour », l’accueil en thème sombre avec le verset du jour, et l’accueil en thème clair avec les annonces",
+      "en": "Three NotreVie app screens: the “Votre église, chaque jour” (“Your church, every day”) onboarding, the dark-theme home with the verse of the day, and the light-theme home with the announcements"
+    }
+  },
+  "links": {
+    "live": "https://app.notrevie.starland9.dev",
+    "store": null,
+    "code": null
+  },
+  "highlights": [
+    {
+      "value": {
+        "fr": "8 700+",
+        "en": "8,700+"
+      },
+      "label": {
+        "fr": "tests automatisés : plus de 5 200 côté serveur, plus de 3 500 côté appli",
+        "en": "automated tests: over 5,200 on the server, over 3,500 in the app"
+      }
+    },
+    {
+      "value": {
+        "fr": "28 Mo",
+        "en": "28 MB"
+      },
+      "label": {
+        "fr": "d’APK arm64, démarrage à froid en 1,6 à 1,8 s sur téléphone d’entrée de gamme simulé",
+        "en": "arm64 APK, cold start in 1.6 to 1.8 s on a simulated entry-level phone"
+      }
+    },
+    {
+      "value": {
+        "fr": "0,5 Mo",
+        "en": "0.5 MB"
+      },
+      "label": {
+        "fr": "par minute et par voix en visio audio, entrée dans la salle en 1,4 s",
+        "en": "per minute per voice in audio calls, room joined in 1.4 s"
+      }
+    }
+  ]
+}

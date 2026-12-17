@@ -1,0 +1,159 @@
+{
+  "$schema": "../schema/project.schema.json",
+  "slug": "todjom",
+  "title": "Todjom",
+  "type": "mobile",
+  "year": 2026,
+  "featured": false,
+  "status": "pilot",
+  "duration": {
+    "fr": "9 jours pour les trois premières fonctionnalités, en cours",
+    "en": "9 days for the first three features, ongoing"
+  },
+  "team": {
+    "fr": "Développeur full-stack, avec le porteur du projet",
+    "en": "Full-stack developer, with the project owner"
+  },
+  "headline": {
+    "fr": "Catalogue partagé pour fournisseurs et revendeurs au Cameroun : on publie une fois, on partage sur WhatsApp, sans fuite du prix de gros.",
+    "en": "A shared catalogue for suppliers and resellers in Cameroon: publish once, share on WhatsApp, never leak the wholesale price."
+  },
+  "description": {
+    "fr": "Au Cameroun, une grande partie du commerce de gros d’électronique et de téléphonie passe par des groupes WhatsApp : le fournisseur envoie photos et prix, les commerciaux les recopient, les prix changent, les messages se perdent, et le prix de gros finit chez les clients finaux. Todjom remplace ce flux par un catalogue partagé. Le fournisseur publie ses produits une seule fois, avec un prix public et un prix revendeur ; ses revendeurs copient une description propre, téléchargent les photos et partagent sur WhatsApp un lien léger, dont l’aperçu s’affiche sans JavaScript. Le prix revendeur ne sort jamais d’un espace réservé aux membres, et chaque lien reste valable même si le produit est renommé. Le pilote est en ligne et l’appli est distribuée en APK de test.",
+    "en": "In Cameroon, much of the wholesale trade in electronics and phones runs through WhatsApp groups: the supplier sends photos and prices, salespeople retype them, prices change, messages get lost, and the wholesale price ends up with end customers. Todjom replaces that flow with a shared catalogue. The supplier publishes products once, with a public price and a reseller price; resellers copy a clean description, download the photos and share a light link on WhatsApp, whose preview shows without JavaScript. The reseller price never leaves a members-only space, and every link stays valid even if the product is renamed. The pilot is online and the app is distributed as a test APK."
+  },
+  "summary": {
+    "fr": "Plateforme B2B complète : appli Flutter, API Django, site Next.js rendu côté serveur et administration, déployés sur un VPS auto-hébergé. Le cloisonnement du prix revendeur est testé sur toutes les combinaisons rôle × visibilité, et la fiche publique pèse au plus 305 Ko en 3G.",
+    "en": "A complete B2B platform: Flutter app, Django API, server-rendered Next.js site and back office, deployed on a self-hosted VPS. The reseller-price separation is tested across every role × visibility combination, and the public product page weighs at most 305 KB on 3G."
+  },
+  "problem": {
+    "fr": "Le commerce de gros par groupes WhatsApp a ses défauts : chaque changement de prix est un nouveau message dans un groupe déjà bruyant, les commerciaux recopient à la main, les messages se perdent et le prix de gros fuit vers les clients finaux. Le terrain impose ses contraintes : téléphones Android d’entrée de gamme (Android 7+, 2 Go de mémoire), données mobiles chères et connexion parfois en 3G ou coupée, WhatsApp comme principal canal d’acquisition. Et la confiance est fragile : si le prix revendeur fuit une seule fois, les fournisseurs partent.",
+    "en": "Wholesale through WhatsApp groups has its flaws: every price change is a new message in an already noisy group, salespeople retype everything by hand, messages get lost and the wholesale price leaks to end customers. The field sets its own constraints: entry-level Android phones (Android 7+, 2 GB of memory), expensive mobile data and a connection that is sometimes 3G or down, and WhatsApp as the main acquisition channel. And trust is fragile: if the reseller price leaks even once, suppliers leave."
+  },
+  "solution": {
+    "fr": "Un seul catalogue pour trois publics : le propriétaire de boutique publie et gère ses revendeurs, le revendeur copie, télécharge et partage un lien à son nom, le client final ouvre une page web légère qui montre le prix public et le contact du revendeur, jamais celui du fournisseur. Toute sortie publique (API, HTML, balises OpenGraph, sitemap, données structurées, texte copié) passe par des sérialiseurs en liste blanche, les droits sont vérifiés côté serveur à chaque requête, et les règles métier vivent uniquement dans l’API, dont l’appli et le site ne sont que des clients. Les liens ne cassent pas : l’identifiant fait foi, le nom peut changer.",
+    "en": "One catalogue for three audiences: the shop owner publishes and manages resellers, the reseller copies, downloads and shares a link in their own name, and the end customer opens a light web page showing the public price and the reseller’s contact, never the supplier’s. Every public output (API, HTML, OpenGraph tags, sitemap, structured data, copied text) goes through allow-list serializers, permissions are checked on the server on every request, and the business rules live only in the API, of which the app and the site are mere clients. Links do not break: the identifier is authoritative, the name can change."
+  },
+  "role": {
+    "fr": [
+      "Développement full-stack : appli Flutter (flutter_bloc, auto_route, dio, freezed, sembast), API Django REST (SimpleJWT, drf-spectacular, Celery, 9 applications, 54 chemins d’API versionnés) et site Next.js 16 rendu côté serveur (next-intl, zod)",
+      "Cloisonnement du prix revendeur : sérialiseurs en liste blanche, droits vérifiés par boutique à chaque requête, tests « pièges » à valeurs sentinelles sur une matrice de 7 acteurs",
+      "Budget de poids du site : rendu côté serveur, images dérivées côté serveur (Pillow, HEIC pris en charge, WebP et AVIF), police en sous-ensemble de 32 Ko, test Playwright en 3G émulée",
+      "Lecture hors ligne et sécurité : cache local effacé à la déconnexion, ETag et 304, limitation de débit, mots de passe Argon2, CSP bloquante, gitleaks et osv-scanner dans `make check`",
+      "Infrastructure : Docker Compose, Dokploy et Traefik sur un VPS, stockage S3 auto-hébergé (Garage), sauvegardes nocturnes, déploiement à chaque push sur `main`",
+      "Maquette HTML cliquable avant le code, chaque écran comparé à sa maquette par capture ; 6 parcours d’intégration sur émulateur Android",
+      "Méthode Spec Kit et Superpowers : constitution à 6 principes dont 2 non négociables (cloisonnement des prix, tests d’abord), puis spécifications, plans et tâches analysées avant tout code ; développement mené avec des agents IA (Claude Code), tests d’abord et revue finale"
+    ],
+    "en": [
+      "Full-stack development: Flutter app (flutter_bloc, auto_route, dio, freezed, sembast), Django REST API (SimpleJWT, drf-spectacular, Celery, 9 apps, 54 versioned API paths) and a server-rendered Next.js 16 site (next-intl, zod)",
+      "Reseller-price separation: allow-list serializers, permissions checked per shop on every request, “trap” tests with sentinel values across a matrix of 7 actors",
+      "Site weight budget: server rendering, server-derived images (Pillow, HEIC supported, WebP and AVIF), a 32 KB font subset, a Playwright test on emulated 3G",
+      "Offline reading and security: local cache wiped on sign-out, ETag and 304, rate limiting, Argon2 passwords, a blocking CSP, gitleaks and osv-scanner inside `make check`",
+      "Infrastructure: Docker Compose, Dokploy and Traefik on a VPS, self-hosted S3 storage (Garage), nightly backups, deployment on every push to `main`",
+      "Clickable HTML mockup before the code, every screen compared with its mockup by screenshot; 6 integration journeys on an Android emulator",
+      "Spec Kit and Superpowers method: a constitution with 6 principles, 2 of them non-negotiable (price separation, tests first), then specs, plans and tasks analysed before any code; built with AI agents (Claude Code), tests first and a final review"
+    ]
+  },
+  "impact": {
+    "fr": [
+      "557 commits et trois fonctionnalités en 9 jours (du 7 au 15 décembre 2026) ; pilote en ligne, appli distribuée en APK de test",
+      "Fiche produit publique sous 305 Ko au premier affichage (HTML, CSS, JS et image principale), mesurée en 3G émulée et vérifiée par un test Playwright",
+      "Audit de sécurité interne (OWASP API Top 10, Top 10 web, MASVS L1) : aucune fuite du prix revendeur, aucun accès aux objets d’un autre compte, 0 constat critique ou grave",
+      "Environ 5 600 tests côté serveur et appli (158 et 169 fichiers), 79 fichiers de test côté site, 6 parcours d’intégration sur émulateur Android, tous verts au passage du 13 décembre",
+      "Une seule commande, `make check`, enchaîne secrets, dépendances, tests serveur, site, appli et intégration sur émulateur ; elle est exigée avant toute mise en ligne, sans CI distante",
+      "Contrat OpenAPI généré par drf-spectacular, versionné et relu à chaque changement ; les règles métier vivent uniquement dans l’API, car d’anciennes versions de l’appli restent installées chez les utilisateurs",
+      "Limites : pilote seulement, appli en APK de test, pas encore sur Google Play ni sur l’App Store ; la deuxième et la troisième fonctionnalité ne sont pas terminées ; les délais et seuils des spécifications sont des objectifs, sans retour d’utilisateurs réels pour l’instant"
+    ],
+    "en": [
+      "557 commits and three features in 9 days (7 to 15 December 2026); pilot online, app distributed as a test APK",
+      "Public product page under 305 KB at first display (HTML, CSS, JS and main image), measured on emulated 3G and checked by a Playwright test",
+      "Internal security audit (OWASP API Top 10, web Top 10, MASVS L1): no reseller-price leak, no access to another account’s objects, 0 critical or severe findings",
+      "About 5,600 tests on the server and app (158 and 169 files), 79 test files on the site, 6 integration journeys on an Android emulator, all green on the 13 December run",
+      "A single command, `make check`, chains secrets, dependencies, server, site, app and emulator integration tests; it is required before any release, with no remote CI",
+      "OpenAPI contract generated by drf-spectacular, versioned and reviewed on every change; the business rules live only in the API, because older versions of the app stay installed on users’ phones",
+      "Limits: pilot only, the app is a test APK, not yet on Google Play or the App Store; the second and third features are not finished; the specs’ timings and thresholds are targets, with no real-user feedback yet"
+    ]
+  },
+  "features": {
+    "fr": [
+      "Publier un produit une seule fois : photos, description, prix public, prix promotionnel, prix revendeur, disponibilité et tags, dans une boutique publique ou privée",
+      "Ajouter un revendeur par QR code scanné en face à face, par lien d’invitation WhatsApp qui survit à l’installation de l’appli, ou par recherche de pseudo",
+      "Copie et partage propres : texte avec titre, description, prix public et lien, jamais le prix revendeur ; chaque revendeur partage un lien à son nom",
+      "Rôles par boutique : un même compte peut être propriétaire ici et revendeur là ; forfait Free avec quotas appliqués côté serveur ; montants en XAF, EUR et USD",
+      "Page web publique légère avec aperçu OpenGraph : l’aperçu WhatsApp fonctionne sans JavaScript ; le client voit le contact du revendeur, jamais celui du fournisseur",
+      "Liens stables `/p/{id}-{slug}` : redirection permanente après un renommage, adresses de boutique jamais réattribuées, code 410 pour ce qui n’existe plus",
+      "Lecture hors ligne avec bandeau et date des données, mode sombre, animations et retour haptique qui respectent « réduire les animations », français et anglais partout (appli, site, e-mails, administration)",
+      "« Silence par défaut » : aucune modification de produit ne notifie les revendeurs, seul le « buzz » explicite du propriétaire le fait, avec une limite de fréquence et un réglage par boutique ; modération par signalement"
+    ],
+    "en": [
+      "Publish a product once: photos, description, public price, promotional price, reseller price, availability and tags, in a public or private shop",
+      "Add a reseller by QR code scanned face to face, by a WhatsApp invitation link that survives the app install, or by searching a username",
+      "Clean copy and share: text with title, description, public price and link, never the reseller price; every reseller shares a link in their own name",
+      "Per-shop roles: the same account can be an owner here and a reseller there; a Free plan with quotas enforced on the server; amounts in XAF, EUR and USD",
+      "A light public web page with an OpenGraph preview: the WhatsApp preview works without JavaScript; the customer sees the reseller’s contact, never the supplier’s",
+      "Stable links `/p/{id}-{slug}`: permanent redirect after a rename, shop addresses never reassigned, a 410 status for what no longer exists",
+      "Offline reading with a banner and the data’s date, dark mode, animations and haptics that respect “reduce motion”, French and English everywhere (app, site, e-mails, back office)",
+      "“Silence by default”: no product change notifies resellers, only the owner’s explicit “buzz” does, with a rate limit and a per-shop setting; moderation by reports"
+    ]
+  },
+  "technologies": [
+    "Flutter",
+    "Dart",
+    "Django",
+    "Django REST Framework",
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL",
+    "Celery",
+    "Redis",
+    "Firebase",
+    "Docker",
+    "Dokploy"
+  ],
+  "image": {
+    "src": "/images/projects/todjom.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": {
+      "fr": "Trois écrans de l’appli Todjom avec des données de démonstration : la fiche d’un produit avec le prix revendeur réservé aux membres, le catalogue d’une boutique, et le QR code pour ajouter un revendeur",
+      "en": "Three screens of the Todjom app with demo data: a product page with the members-only reseller price, a shop’s catalogue, and the QR code used to add a reseller"
+    }
+  },
+  "links": {
+    "live": "https://todjom.starland9.dev",
+    "store": null,
+    "code": null
+  },
+  "highlights": [
+    {
+      "value": {
+        "fr": "≤ 305 Ko",
+        "en": "≤ 305 KB"
+      },
+      "label": {
+        "fr": "par fiche produit publique au premier affichage, mesuré en 3G émulée",
+        "en": "per public product page at first display, measured on emulated 3G"
+      }
+    },
+    {
+      "value": {
+        "fr": "0",
+        "en": "0"
+      },
+      "label": {
+        "fr": "fuite du prix revendeur à l’audit interne, matrice de 7 acteurs testée",
+        "en": "reseller-price leaks in the internal audit, across a tested 7-actor matrix"
+      }
+    },
+    {
+      "value": {
+        "fr": "≈ 5 600",
+        "en": "≈ 5,600"
+      },
+      "label": {
+        "fr": "tests côté serveur et appli, plus 79 fichiers de test côté site",
+        "en": "server and app tests, plus 79 test files on the site"
+      }
+    }
+  ]
+}
